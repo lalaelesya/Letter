@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>✉️ Love Letter — A Magical Letter Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Serif+Display:ital@0;1&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@400;600;700&display=swap" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-trail" id="cursorTrail"></div>
+
+<!-- LOADING SCREEN -->
+<div class="loading-screen" id="loadingScreen">
+  <div class="loading-inner">
+    <div class="loading-heart">💌</div>
+    <div class="loading-text">Preparing something beautiful…</div>
+    <div class="loading-bar"><div class="loading-fill" id="loadingFill"></div></div>
+  </div>
+  <!-- floating petals in loading -->
+  <div class="load-petal" style="--d:0s;--l:10%">🌸</div>
+  <div class="load-petal" style="--d:.4s;--l:30%">🌺</div>
+  <div class="load-petal" style="--d:.8s;--l:55%">🌸</div>
+  <div class="load-petal" style="--d:1.2s;--l:75%">✿</div>
+  <div class="load-petal" style="--d:.2s;--l:90%">🌸</div>
+</div>
+
+<!-- PARTICLE CANVAS -->
+<canvas id="particleCanvas"></canvas>
+
+<!-- ═══════════════ LANDING PAGE ═══════════════ -->
+<section class="hero" id="hero">
+  <!-- Clouds -->
+  <div class="cloud cloud-1">☁️</div>
+  <div class="cloud cloud-2">☁️</div>
+  <div class="cloud cloud-3">☁️</div>
+  <div class="cloud cloud-4">☁️</div>
+
+  <!-- Floating petals -->
+  <div class="petal-rain" id="petalRain"></div>
+
+  <!-- Hero content -->
+  <div class="hero-content">
+    <div class="hero-badge">✦ A digital love letter experience ✦</div>
+    <h1 class="hero-title">
+      <span class="title-line">Write a</span>
+      <span class="title-line italic">Love Letter</span>
+      <span class="title-line">Worth Keeping</span>
+    </h1>
+    <p class="hero-sub">Turn your feelings into a breathtaking, animated letter your love will never forget — adorned with flowers, music, memories, and magic.</p>
+    <div class="hero-buttons">
+      <button class="btn-primary" onclick="scrollToForm()">
+        <span>✉️ Create Your Letter</span>
+        <div class="btn-shine"></div>
+      </button>
+      <button class="btn-ghost" onclick="toggleMusic()" id="musicToggleBtn">
+        <span id="musicIcon">🎵</span> <span id="musicLabel">Ambience On</span>
+      </button>
+    </div>
+    <!-- Floating floating hearts -->
+    <div class="hero-hearts" id="heroHearts"></div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>scroll</span>
+  </div>
+</section>
+
+<!-- ═══════════════ FORM SECTION ═══════════════ -->
+<section class="form-section" id="formSection">
+  <div class="section-header">
+    <div class="section-tag">Step 1 of 3</div>
+    <h2>Compose Your Letter</h2>
+    <p>Every field is a petal in your bouquet.</p>
+  </div>
+
+  <div class="form-grid">
+
+    <!-- LEFT: Basics -->
+    <div class="form-card glass" data-aos="fade-right">
+      <div class="card-icon">🌹</div>
+      <h3>The Recipient</h3>
+
+      <div class="field-group">
+        <label>Their name</label>
+        <input type="text" id="recipientName" placeholder="e.g. Aya, my love…" class="fancy-input" />
+      </div>
+      <div class="field-group">
+        <label>Your pet name for them</label>
+        <input type="text" id="petName" placeholder="e.g. Sunshine, Starlight…" class="fancy-input" />
+      </div>
+      <div class="field-group">
+        <label>The date / occasion</label>
+        <input type="text" id="occasion" placeholder="e.g. Our 2nd anniversary…" class="fancy-input" />
+      </div>
+      <div class="field-group">
+        <label>A favourite quote or verse</label>
+        <input type="text" id="quote" placeholder="Something that reminds you of them…" class="fancy-input" />
+      </div>
+    </div>
+
+    <!-- MIDDLE: Message -->
+    <div class="form-card glass tall" data-aos="fade-up">
+      <div class="card-icon">💌</div>
+      <h3>The Letter</h3>
+
+      <div class="field-group">
+        <label>Main message</label>
+        <textarea id="mainMessage" rows="5" placeholder="Pour your heart out here… every word matters." class="fancy-textarea"></textarea>
+      </div>
+      <div class="field-group">
+        <label>Things I love about you</label>
+        <textarea id="loveList" rows="4" placeholder="Your laugh, the way you look at me, how you…" class="fancy-textarea"></textarea>
+      </div>
+      <div class="field-group">
+        <label>A favourite memory together</label>
+        <textarea id="memory" rows="3" placeholder="That night when we…" class="fancy-textarea"></textarea>
+      </div>
+    </div>
+
+    <!-- RIGHT: Media & Theme -->
+    <div class="form-card glass" data-aos="fade-left">
+      <div class="card-icon">🎨</div>
+      <h3>Style & Media</h3>
+
+      <!-- Theme picker -->
+      <div class="field-group">
+        <label>Choose your theme</label>
+        <div class="theme-picker" id="themePicker">
+          <div class="theme-option active" data-theme="sakura" onclick="selectTheme(this,'sakura')">
+            <div class="theme-swatch sakura-swatch"></div>
+            <span>Sakura Dream</span>
+          </div>
+          <div class="theme-option" data-theme="cloud" onclick="selectTheme(this,'cloud')">
+            <div class="theme-swatch cloud-swatch"></div>
+            <span>Cloud Heaven</span>
+          </div>
+          <div class="theme-option" data-theme="vintage" onclick="selectTheme(this,'vintage')">
+            <div class="theme-swatch vintage-swatch"></div>
+            <span>Vintage Romance</span>
+          </div>
+          <div class="theme-option" data-theme="butterfly" onclick="selectTheme(this,'butterfly')">
+            <div class="theme-swatch butterfly-swatch"></div>
+            <span>Butterfly Garden</span>
+          </div>
+          <div class="theme-option" data-theme="night" onclick="selectTheme(this,'night')">
+            <div class="theme-swatch night-swatch"></div>
+            <span>Night Sky Love</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Photo upload -->
+      <div class="field-group">
+        <label>Upload photos (up to 6)</label>
+        <div class="upload-zone" id="photoZone" onclick="document.getElementById('photoInput').click()">
+          <div class="upload-icon">📷</div>
+          <div class="upload-text">Drop photos or tap to upload</div>
+          <input type="file" id="photoInput" accept="image/*" multiple style="display:none" onchange="handlePhotos(event)" />
+        </div>
+        <div class="photo-preview" id="photoPreview"></div>
+      </div>
+
+      <!-- Audio upload -->
+      <div class="field-group">
+        <label>Upload a voice message / audio 🎙️</label>
+        <div class="upload-zone small" id="audioZone" onclick="document.getElementById('audioInput').click()">
+          <div class="upload-icon">🎙️</div>
+          <div class="upload-text">Upload voice recording or song</div>
+          <input type="file" id="audioInput" accept="audio/*" style="display:none" onchange="handleAudio(event)" />
+        </div>
+        <div id="audioStatus" class="audio-status"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Generate Button -->
+  <div class="generate-row">
+    <button class="btn-generate" id="generateBtn" onclick="generateLetter()">
+      <span class="gen-text">✨ Generate My Love Letter ✨</span>
+      <div class="gen-glow"></div>
+    </button>
+  </div>
+</section>
+
+<!-- ═══════════════ GENERATED LETTER ═══════════════ -->
+<div class="letter-overlay" id="letterOverlay">
+
+  <!-- Envelope animation -->
+  <div class="envelope-wrap" id="envelopeWrap">
+    <div class="envelope" id="envelope">
+      <div class="env-body">
+        <div class="env-flap" id="envFlap"></div>
+        <div class="env-bottom"></div>
+        <div class="env-left"></div>
+        <div class="env-right"></div>
+        <div class="env-seal">💌</div>
+      </div>
+    </div>
+    <p class="env-hint">Click the envelope to open your letter ✨</p>
+  </div>
+
+  <!-- Letter paper -->
+  <div class="letter-paper" id="letterPaper">
+    <!-- Theme decorations injected by JS -->
+    <div class="letter-deco" id="letterDeco"></div>
+
+    <!-- Header -->
+    <div class="letter-header">
+      <div class="letter-date" id="outDate"></div>
+      <div class="letter-to">
+        <span>Dear </span><span id="outName" class="out-name"></span>
+        <span id="outPet" class="out-pet"></span>
+      </div>
+    </div>
+
+    <!-- Quote -->
+    <div class="letter-quote" id="outQuote"></div>
+
+    <!-- Body -->
+    <div class="letter-body">
+      <div class="letter-message" id="outMessage"></div>
+    </div>
+
+    <!-- Things I love -->
+    <div class="love-list-section" id="loveListSection">
+      <div class="love-list-title">Things I love about you ✿</div>
+      <div class="love-list-items" id="outLoveList"></div>
+    </div>
+
+    <!-- Memory -->
+    <div class="memory-section" id="memorySection">
+      <div class="memory-title">A memory I hold dear 🌸</div>
+      <div class="memory-text" id="outMemory"></div>
+    </div>
+
+    <!-- Photo gallery -->
+    <div class="photo-gallery-section" id="photoGallerySection">
+      <div class="gallery-title">Our Moments 📷</div>
+      <div class="polaroid-gallery" id="polaroidGallery"></div>
+    </div>
+
+    <!-- Music Box -->
+    <div class="music-box-section" id="musicBoxSection" style="display:none">
+      <div class="music-box-title">A message for you 🎵</div>
+      <div class="music-box-container">
+        <div class="music-box" id="musicBox" onclick="toggleMusicBox()">
+          <div class="box-lid" id="boxLid">
+            <div class="box-lid-top"></div>
+            <div class="box-ornament">🎼</div>
+          </div>
+          <div class="box-body">
+            <div class="box-ballerina" id="boxBallerina">🩰</div>
+            <div class="lever-wrap">
+              <div class="lever" id="lever"></div>
+              <div class="lever-knob"></div>
+            </div>
+          </div>
+          <div class="box-particles" id="boxParticles"></div>
+        </div>
+        <p class="music-box-hint" id="musicBoxHint">Click the box to open & play ✨</p>
+      </div>
+    </div>
+
+    <!-- Signature -->
+    <div class="letter-signature">
+      <p>With all my heart,</p>
+      <div class="sig-name">Forever yours 💕</div>
+    </div>
+
+    <!-- Floating hearts inside letter -->
+    <div class="letter-hearts" id="letterHearts"></div>
+  </div>
+
+  <!-- Letter actions -->
+  <div class="letter-actions" id="letterActions" style="display:none">
+    <button class="act-btn" onclick="closeLetter()">← Edit</button>
+    <button class="act-btn primary" onclick="downloadLetter()">⬇ Save</button>
+    <button class="act-btn" onclick="toggleFullscreen()">⛶ Cinematic</button>
+    <button class="act-btn" onclick="shareLetter()">🔗 Share</button>
+  </div>
+</div>
+
+<!-- ═══════════════ AUDIO ELEMENTS ═══════════════ -->
+<audio id="bgMusic" loop>
+  <!-- Ambient melody via tone oscillator generated in JS -->
+</audio>
+<audio id="uploadedAudio" id="uploadedAudio"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
